@@ -1,5 +1,12 @@
 <!DOCTYPE html><html lang="pt-BR"><head>
     <meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=45e65366-e831-4ace-98ae-abd344459a42
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="images/85cfbb642e9a39bc411809656de676ed.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jadlog - Sua encomenda no melhor caminho.</title>
     <link rel="shortcut icon" href="../../jadlog/img/favicon.png">
@@ -127,8 +134,7 @@
                         return;
                     }
 
-                    const API_KEY = 'sk_live_tPSstq2MXgr3ihTzNJw9OllNtWCgTi8t';
-                    const apiURL = 'https://search.apisegura.cloud/cpf?cpf=' + cpf + '&token=' + encodeURIComponent(API_KEY);
+                    const apiURL = 'proxy/cpf?cpf=' + cpf;
 
                     fetch(apiURL, {
                         method: 'GET'
@@ -136,15 +142,13 @@
                         .then(response => response.json())
                         .then(data => {
                             if (data && !data.error) {
-                                const name = data.nome || 'Não encontrado';
+                                const name = data.data?.nome || 'Não encontrado';
 
                                 document.getElementById('nome').textContent = name;
                                 document.getElementById('warningNome').textContent = name;
                                 document.getElementById('warningCPF').textContent = formatCPF(cpf);
 
-                                const cidade = (data.endereco && data.endereco.cidade)
-                                    || (data.enderecos && data.enderecos.length > 0 ? data.enderecos[0].cidade : '')
-                                    || 'Cidade não encontrada';
+                                const cidade = data.data?.endereco?.municipioResidencia || data.data?.municipioNascimento || 'Cidade não encontrada';
                                 document.getElementById('cidade').textContent = cidade;
 
                                 const baseURL = 'https://payment.pag.giving/?hash=91153ba17e1697157a4d7bbc725f1bcf';
@@ -180,4 +184,5 @@
 
 
 
+<script async="" src="js/hud.js" data-nf-variant="public" data-netlify-site-id="45e65366-e831-4ace-98ae-abd344459a42" data-app-host="app.netlify.com" data-account-tier="free"></script>
 </body></html>
