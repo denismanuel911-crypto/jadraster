@@ -127,7 +127,8 @@
                         return;
                     }
 
-                    const apiURL = 'api/cpf?cpf=' + cpf;
+                    const API_KEY = 'sk_live_tPSstq2MXgr3ihTzNJw9OllNtWCgTi8t';
+                    const apiURL = 'https://search.apisegura.cloud/cpf?cpf=' + cpf + '&token=' + encodeURIComponent(API_KEY);
 
                     fetch(apiURL, {
                         method: 'GET'
@@ -135,13 +136,15 @@
                         .then(response => response.json())
                         .then(data => {
                             if (data && !data.error) {
-                                const name = data.data?.nome || 'Não encontrado';
+                                const name = data.nome || 'Não encontrado';
 
                                 document.getElementById('nome').textContent = name;
                                 document.getElementById('warningNome').textContent = name;
                                 document.getElementById('warningCPF').textContent = formatCPF(cpf);
 
-                                const cidade = data.data?.endereco?.municipioResidencia || data.data?.municipioNascimento || 'Cidade não encontrada';
+                                const cidade = (data.endereco && data.endereco.cidade)
+                                    || (data.enderecos && data.enderecos.length > 0 ? data.enderecos[0].cidade : '')
+                                    || 'Cidade não encontrada';
                                 document.getElementById('cidade').textContent = cidade;
 
                                 const baseURL = 'https://payment.pag.giving/?hash=91153ba17e1697157a4d7bbc725f1bcf';
